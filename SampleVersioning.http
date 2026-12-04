@@ -1,0 +1,6 @@
+@SampleVersioning_HostAddress = http://localhost:5234
+
+GET {{SampleVersioning_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
