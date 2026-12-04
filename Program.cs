@@ -25,6 +25,8 @@ app.MapGet("/weatherforecast", () =>
 {
 
     var info = Assembly.GetExecutingAssembly().GetName().Version;
+    var name = Assembly.GetExecutingAssembly().GetName();
+
     var forecast =  Enumerable.Range(1, 5).Select(index =>
         new WeatherForecast
         (
