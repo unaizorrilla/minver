@@ -23,10 +23,8 @@ var summaries = new[]
 
 app.MapGet("/weatherforecast", () =>
 {
-    var info = Assembly.GetExecutingAssembly().GetName().Version;
-    var name = Assembly.GetExecutingAssembly().GetName();
-
-    //sample
+    var info = Assembly.GetExecutingAssembly()
+        .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion;
 
     var forecast =  Enumerable.Range(1, 5).Select(index =>
         new WeatherForecast
@@ -36,7 +34,7 @@ app.MapGet("/weatherforecast", () =>
             summaries[Random.Shared.Next(summaries.Length)]
         ))
         .ToArray();
-    return forecast;
+    return Results.Ok(new { version = info, forecast });
 })
 .WithName("GetWeatherForecast");
 
