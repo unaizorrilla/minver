@@ -1,0 +1,31 @@
+name: build
+
+on:
+  push:
+    branches: [master]
+    tags: ['v*']
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # MinVer necesita historial y tags
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build
+        run: dotnet build -c Release
+
+      - name: Show version
+        run: |
+          VERSION=$(dotnet msbuild SampleVersioning.csproj -t:MinVer -getProperty:Version -getProperty:InformationalVersion -getProperty:FileVersion -getProperty:AssemblyVersion)
+          echo "$VERSION"
+          echo "### Versión calculada por MinVer" >> "$GITHUB_STEP_SUMMARY"
+          echo '```json' >> "$GITHUB_STEP_SUMMARY"
+          echo "$VERSION" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
