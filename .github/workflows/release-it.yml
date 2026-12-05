@@ -58,6 +58,16 @@ jobs:
             PR="${URL##*/}"
           fi
           echo "PR #$PR"
+          FOUND=""
+          for _ in $(seq 1 12); do
+            if [ -n "$(gh pr checks "$PR" --json name --jq '.[].name' 2>/dev/null)" ]; then FOUND=1; break; fi
+            sleep 5
+          done
+          if [ -n "$FOUND" ]; then
+            gh pr checks "$PR" --watch --fail-fast --interval 5
+          else
+            echo "::warning::La PR #$PR no tiene checks; se mezcla sin esperar"
+          fi
           gh pr merge "$PR" --squash
           git pull --ff-only origin main
 
