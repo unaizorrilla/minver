@@ -21,6 +21,14 @@ jobs:
       - name: Build
         run: dotnet build -c Release
 
+      - name: Show assembly version (incluye hash)
+        shell: pwsh
+        run: |
+          $dll = Get-ChildItem bin/Release -Recurse -Filter SampleVersioning.dll | Select-Object -First 1
+          $v = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($dll.FullName).ProductVersion
+          Write-Host "InformationalVersion del dll: $v"
+          "### InformationalVersion del dll`n``$v``" | Out-File $env:GITHUB_STEP_SUMMARY -Append
+
       - name: Show version
         run: |
           VERSION=$(dotnet msbuild SampleVersioning.csproj -t:MinVer -getProperty:Version -getProperty:InformationalVersion -getProperty:FileVersion -getProperty:AssemblyVersion)
