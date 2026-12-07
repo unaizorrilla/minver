@@ -7,5 +7,4 @@ La versión se calcula con MinVer a partir de los tags git `v*` (ver `Directory.
 
 Cada merge a `main` publica `ghcr.io/unaizorrilla/minver:<versión MinVer>`.
 
-
-added more 
+REmove this
